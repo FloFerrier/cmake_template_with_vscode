@@ -1,0 +1,26 @@
+name: basic
+run-name: Basic CI for CMake template
+on: [push]
+jobs:
+  unit-testing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure, build and run test suite
+        run: |
+          sudo apt-get update
+          sudo apt-get install -yq cmake
+          cmake --preset test
+          cmake --build build/test
+          ctest -V --test-dir build/test
+  hello-world:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure, build and run application
+        run: |
+          sudo apt-get update
+          sudo apt-get install -yq cmake
+          cmake --preset debug
+          cmake --build build/debug
+          ./build/debug/src/cmake_template
